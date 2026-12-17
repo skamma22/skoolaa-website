@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skoolaa: school management software for Indian schools</title>
+<meta name="description" content="Students, fees, staff, timetables and exams in one system. Book a demo of Skoolaa.">
+<link rel="canonical" href="https://skoolaa.com/">
+<meta property="og:title" content="Skoolaa: school software you can talk to"><meta property="og:description" content="Students, fees, staff, timetables and exams in one system.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--bg:#f7f7ff;--ink:#11142e;--mute:#4d5677;--blue:#2f5bff;--coral:#ff5a3c;--teal:#0fb3a6;--gold:#e8900c;
+--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--edge:rgba(255,255,255,.22);--warn:#ffe27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;margin:0 0 .5em;letter-spacing:-.025em;font-weight:700}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(30px,4.2vw,54px);font-weight:800;letter-spacing:-.035em}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--blue)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute)}
+.band{position:relative;padding-block:clamp(56px,8vw,130px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1220px;margin:0 auto;position:relative}
+.center{text-align:center}.center p{margin-inline:auto}
+
+/* moving light behind everything */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#fbfbff,#f3f4ff)}
+.sky i{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
+.sky i:nth-child(1){width:60vmax;height:60vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,#5b93ff 0,transparent 62%);animation:d1 26s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:10vh;background:radial-gradient(circle,#ff6b8f 0,transparent 60%);opacity:.5;animation:d2 30s ease-in-out infinite alternate}
+.sky i:nth-child(3){width:45vmax;height:45vmax;left:20vw;bottom:-25vmax;background:radial-gradient(circle,#ffc93c 0,transparent 60%);opacity:.55;animation:d3 34s ease-in-out infinite alternate}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(17,20,46,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,20,46,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 20%,#000 0,transparent 75%)}
+@keyframes d1{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes d2{to{transform:translate(-22vw,30vh) scale(.9)}}
+@keyframes d3{to{transform:translate(-10vw,-35vh) scale(1.2)}}
+
+/* liquid glass */
+.lg{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 45%,rgba(255,255,255,.62));
+backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border-radius:28px;
+box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.6),0 24px 50px -22px rgba(40,50,120,.28)}
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+background:radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.7),transparent 45%)}
+.lg::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(160deg,#fff,rgba(255,255,255,.3) 35%,rgba(17,20,46,.06) 65%,rgba(255,255,255,.9));
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;font:600 16px Geist,sans-serif;text-decoration:none;cursor:pointer;color:#fff;transition:transform .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.pri{background:linear-gradient(180deg,#ff8466,#ff5a3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -8px rgba(255,90,60,.7)}
+.ghost{color:var(--ink);background:rgba(255,255,255,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(17,20,46,.1),0 8px 20px -10px rgba(40,50,120,.3)}
+.btn span{transition:transform .25s}.btn:hover span{transform:translateX(4px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.draft{background:var(--warn);color:#1a1400;font-size:14px;text-align:center;padding:8px 16px;position:relative;z-index:30}
+.fill{background:var(--warn);color:#1a1400;padding:0 5px;border-radius:5px}
+
+/* nav: floating glass pill */
+header{position:sticky;top:12px;z-index:25;padding-inline:max(3vw,12px);margin-top:12px}
+nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 18px;border-radius:99px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px Geist,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+.mark{width:32px;height:32px;border-radius:10px;background:conic-gradient(from 200deg,#4b74ff,#2fd5c8,#ff6a4d,#4b74ff);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.mark::after{content:"";width:12px;height:12px;border-radius:4px;background:#fff}
+.links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:99px;transition:background .2s,color .2s}
+.links a:hover{color:var(--ink);background:rgba(17,20,46,.06)}
+.links .btn{min-height:44px;padding:0 20px;color:#fff}
+.links .btn:hover{background:linear-gradient(180deg,#ff8466,#ff5a3c)}
+@media(max-width:780px){.links .hide{display:none}}
+
+/* hero */
+.hero{padding-top:clamp(56px,8vw,110px)}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:6px 14px 6px 6px;border-radius:99px;font-size:14px;color:var(--ink);margin-bottom:26px}
+.pill b{background:var(--blue);color:#fff;border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px}
+.hero h1 .grad{background:linear-gradient(100deg,#2f5bff 5%,#ff4f8b 50%,#ff8a2a 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:30px 0 14px}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.tags span::before{content:"✓ ";color:var(--teal)}
+
+/* app window */
+.stage{perspective:1600px;margin-top:clamp(40px,6vw,80px)}
+.app{max-width:1020px;margin:0 auto;border-radius:30px;padding:0;transform:rotateX(8deg);transform-origin:50% 0;animation:tilt 1.4s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tilt{from{transform:rotateX(22deg) translateY(40px);opacity:.3}to{transform:rotateX(8deg)}}
+@supports(animation-timeline:view()){.app{animation:flat linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes flat{from{transform:rotateX(22deg) scale(.94)}to{transform:rotateX(0) scale(1)}}}
+.bar{display:flex;gap:7px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(17,20,46,.08);font-size:13px;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}
+.bar i:nth-child(1){background:#ff6a4d}.bar i:nth-child(2){background:#ffd27a}.bar i:nth-child(3){background:#2fd5c8}
+.bar span{margin:0 auto;padding:4px 14px;border-radius:99px;background:rgba(17,20,46,.05)}
+.appgrid{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:420px}
+@media(max-width:720px){.appgrid{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.side{border-right:1px solid rgba(17,20,46,.08);padding:18px 12px;display:grid;align-content:start;gap:4px}
+.side div{padding:9px 12px;border-radius:12px;color:var(--mute);font-size:14.5px;display:flex;gap:10px;align-items:center}
+.side div::before{content:"";width:16px;height:16px;border-radius:5px;background:rgba(17,20,46,.1)}
+.side .on{background:rgba(47,91,255,.12);color:var(--blue);font-weight:600}.side .on::before{background:var(--blue)}
+.main{padding:clamp(16px,3vw,30px)}
+.roles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.roles button{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:rgba(17,20,46,.05);color:var(--mute);font:500 14px Geist,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(17,20,46,.08)}
+.roles button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 6px 18px -8px rgba(17,20,46,.6)}
+.ask{display:flex;gap:12px;align-items:center;padding:14px 14px 14px 18px;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1.5px rgba(47,91,255,.45),0 0 0 5px rgba(47,91,255,.1)}
+.spark{width:22px;height:22px;flex:none;background:conic-gradient(from 0deg,#4b74ff,#2fd5c8,#ff6a4d,#4b74ff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3C/svg%3E") center/contain no-repeat;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#q{flex:1;font-size:16.5px;color:var(--ink);min-height:1.6em}
+#q::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--teal);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.send{width:40px;height:40px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:#fff;flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chips button{min-height:38px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.7);color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(17,20,46,.1);text-align:left;transition:background .2s}
+.chips button:hover{background:#fff}
+.ans{border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,rgba(91,147,255,.18),rgba(255,201,60,.2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:.4}}
+.ans .t{font-size:16px}
+.ans small{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size:13px;margin-top:10px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.75)}
+.act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.act span{font-size:14px;padding:9px 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600}
+.act span+span{background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(17,20,46,.15);font-weight:500}
+.note{font-size:13px;color:#6b7392;text-align:center;margin-top:16px}
+
+/* marquee */
+.marq{overflow:hidden;padding-block:26px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}
+.track span{padding:12px 22px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,20,46,.08),0 6px 16px -10px rgba(40,50,120,.35);color:var(--ink);white-space:nowrap;font-weight:500}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* reveal on scroll, content always present */
+@supports(animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes rise{from{transform:translateY(50px) scale(.97);opacity:.35}}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
+.bento>div{padding:28px;overflow:hidden;min-height:260px;display:flex;flex-direction:column}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+@media(max-width:960px){.b1,.b2,.b3,.b4,.b5{grid-column:span 3}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b1,.b2,.b3,.b4,.b5{grid-column:auto}}
+.bento p{color:var(--mute);font-size:15.5px;margin:0}
+.bento .art{margin-top:auto;padding-top:22px}
+.src{display:grid;gap:8px}
+.src div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(17,20,46,.06);font-size:14px}
+.src div b{color:var(--teal);font-weight:600}
+.rings{position:relative;height:130px;display:grid;place-items:center}
+.rings i{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(47,91,255,.35)}
+.rings i:nth-child(1){width:130px;height:130px;background:rgba(75,116,255,.08)}
+.rings i:nth-child(2){width:88px;height:88px;background:rgba(75,116,255,.16)}
+.rings i:nth-child(3){width:46px;height:46px;background:var(--blue);box-shadow:0 0 30px var(--blue)}
+.rings span{position:absolute;font-size:12.5px;color:var(--ink);padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.9)}
+.yes{display:flex;gap:10px;align-items:center}
+.yes .sw{width:64px;height:36px;border-radius:99px;background:rgba(17,20,46,.12);position:relative;box-shadow:inset 0 0 0 1px rgba(17,20,46,.1)}
+.yes .sw::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4);animation:tog 4s ease-in-out infinite}
+@keyframes tog{0%,40%{transform:none;background:#fff}55%,90%{transform:translateX(28px);background:#0fb3a6}}
+.yes small{color:var(--mute);font-size:13.5px}
+.lang{display:grid;gap:8px}
+.lang div{padding:12px 16px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.85);font-size:15px;width:fit-content;max-width:100%}
+.lang div:nth-child(2){margin-left:auto;border-radius:18px 18px 6px 18px;background:var(--blue);color:#fff}
+.lang small{color:var(--mute);font-size:12.5px}
+
+/* fee flow diagram */
+.flowwrap{margin-top:46px;padding:clamp(18px,3vw,36px)}
+.flow svg{width:100%;height:auto;display:block}
+.flow text{fill:#11142e;font:600 15px Geist,sans-serif}
+.flow .s{fill:#4d5677;font-weight:400;font-size:13px}
+.flow .path{fill:none;stroke:rgba(17,20,46,.22);stroke-width:2;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.coin{animation:none}
+.feelist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:800px){.feelist{grid-template-columns:minmax(0,1fr)}}
+.feelist div{padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 30px -18px rgba(40,50,120,.3)}
+.feelist h3{font-size:17px;margin-bottom:6px}
+.feelist p{color:var(--mute);font-size:15px;margin:0}
+
+/* day timeline */
+.day{margin-top:48px;position:relative}
+.rail{position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,#ffd27a,#ff6a4d 30%,#4b74ff 70%,#7b5cff)}
+.sun{position:absolute;top:15px;left:0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#ffd27a 50%,#ff8a3c);box-shadow:0 0 24px 8px rgba(255,190,90,.5);animation:sunmove 14s ease-in-out infinite alternate}
+@keyframes sunmove{to{left:calc(100% - 26px);background:radial-gradient(circle at 35% 35%,#fff,#c9d3ff 50%,#7b8cff);box-shadow:0 0 24px 8px rgba(120,140,255,.45)}}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-top:62px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps div{padding:18px;border-radius:22px}
+.steps b{display:block;font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.steps h3{font-size:17px;margin-bottom:6px}
+.steps p{font-size:14.5px;color:var(--mute);margin:0}
+
+/* india */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid3>div{padding:26px;border-radius:26px;transition:transform .3s}
+.grid3>div:hover{transform:translateY(-4px)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid3 p{color:var(--mute);font-size:15px;margin:0}
+
+/* modules orbit */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mods div{padding:20px;border-radius:22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 30px -20px rgba(40,50,120,.3);transition:background .3s,transform .3s}
+.mods div:hover{background:#fff;transform:translateY(-3px)}
+.mods h3{font-size:17px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.mods h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.mods .core h3::before{background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.mods p{font-size:14.5px;color:var(--mute);margin:0}
+
+/* move steps */
+.move{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:860px){.move{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.move{grid-template-columns:minmax(0,1fr)}}
+.move div{padding:26px;border-radius:26px}
+.move em{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:16px;font-weight:700;background:linear-gradient(180deg,#ff8466,#ff5a3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.move p{color:var(--mute);font-size:15px;margin:0}
+
+/* faq */
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.faqs{padding:8px 26px;border-radius:28px}
+details{border-bottom:1px solid rgba(17,20,46,.1);padding:18px 0}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(47,91,255,.1);color:var(--blue);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin:12px 0 0}
+
+/* demo */
+.demo .wrap{padding:clamp(24px,5vw,60px);border-radius:36px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
+.full{grid-column:1/-1}
+input,select{font:16px Geist,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:0;background:rgba(255,255,255,.85);color:var(--ink);width:100%;box-shadow:inset 0 0 0 1px rgba(17,20,46,.14)}
+select option{background:#fff;color:#11142e}
+input:focus,select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue),0 0 0 4px rgba(75,116,255,.2)}
+#ok{display:none;grid-column:1/-1;border-radius:14px;padding:12px 16px;background:rgba(47,213,200,.12);font-size:15px}
+
+/* footer */
+footer{padding:60px max(5vw,16px) 30px;border-top:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5)}
+.fcols{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:800px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer h4{color:var(--ink);font-size:15px;margin:0 0 10px}
+footer a{color:var(--mute);text-decoration:none;display:block;padding:5px 0;font-size:15px}
+footer a:hover{color:var(--blue)}
+.legal-line{max-width:1220px;margin:36px auto 0;border-top:1px solid rgba(17,20,46,.08);padding-top:18px;font-size:13.5px;color:#6b7392}
+.big{max-width:1220px;margin:30px auto 0;font-size:clamp(64px,17vw,230px);font-weight:800;letter-spacing:-.06em;line-height:.8;text-align:center;background:linear-gradient(100deg,rgba(47,91,255,.22),rgba(255,79,139,.2),rgba(255,138,42,.2));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+/* policy pages */
+.doc{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,48px);border-radius:32px}
+.doc h1{font-size:clamp(34px,4.5vw,52px)}
+.doc h2{font-size:21px;margin-top:1.8em}
+.doc .meta{color:var(--mute);font-size:15px}
+.back{display:inline-block;margin-bottom:24px;font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(17,20,46,.1);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgba(17,20,46,.1)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.app{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<header><nav class="lg">
+  <a class="logo" href="#top"><span class="mark"></span>Skoolaa</a>
+  <div class="links">
+    <a class="hide" href="#ai">AI</a>
+    <a class="hide" href="#fees">Fees</a>
+    <a class="hide" href="#modules">Modules</a>
+    <a class="hide" href="#faq">FAQ</a>
+    <a href="https://app.skoolaa.com">Log in</a>
+    <a class="btn pri" href="#demo">Book a demo</a>
+  </div>
+</nav></header>
+
+<main>
+<section class="view on" id="v-home">
+
+<div class="band hero center" id="top"><div class="wrap">
+  <div class="pill lg"><b>New</b>School software you can talk to</div>
+  <h1>Run your whole school<br><span class="grad">by asking.</span></h1>
+  <p class="lead">Students, fees, staff, timetables and exams in one system. Ask in plain words, and Skoolaa answers from your school's own records, then does the next step when you say yes.</p>
+  <div class="cta"><a class="btn pri" href="#demo">Book a demo <span>→</span></a><a class="btn ghost" href="#fees">See how fees work</a></div>
+  <div class="tags"><span>CBSE, ICSE and State Boards</span><span>English and Telugu</span><span>Day and residential schools</span></div>
+
+  <div class="stage">
+    <div class="app lg" id="ask" aria-label="Ask Skoolaa preview">
+      <div class="bar"><i></i><i></i><i></i><span>app.skoolaa.com</span></div>
+      <div class="appgrid">
+        <div class="side"><div class="on">Ask Skoolaa</div><div>Students</div><div>Fees</div><div>Staff</div><div>Timetable</div><div>Exams</div><div>Parents</div></div>
+        <div class="main" style="text-align:left">
+          <div class="roles" role="tablist" id="roles"></div>
+          <div class="ask"><span class="spark" aria-hidden="true"></span><span id="q"></span><span class="send" aria-hidden="true">↑</span></div>
+          <div class="chips" id="chips"></div>
+          <div id="ans" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">The questions and answers in this window are sample content for illustration.</p>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="band" id="ai"><div class="wrap">
+  <div class="center"><h2 class="rv">AI that works inside your rules</h2>
+  <p class="lead rv">Schools hold children's records and parents' money. So the assistant is built around four limits.</p></div>
+  <div class="bento">
+    <div class="lg b1 rv"><h3>Answers from your own records</h3><p>Every answer comes from your school's registers and ledgers, with the source shown beside it. Nothing is guessed from the internet.</p>
+      <div class="art src"><div>Attendance register<b>read</b></div><div>Fee ledger and receipts<b>read</b></div><div>Class timetable<b>read</b></div></div></div>
+    <div class="lg b2 rv"><h3>Sees only what the role allows</h3><p>A teacher sees their class. A parent sees their own child.</p>
+      <div class="art rings"><i></i><i></i><i></i><span style="top:2px">School</span><span style="top:30px">Class</span><span style="bottom:52px">Child</span></div></div>
+    <div class="lg b3 rv"><h3>Asks before it acts</h3><p>Nothing is sent, saved or changed until a person says yes. Every action is logged.</p>
+      <div class="art yes"><div class="sw"></div><small>Waiting for your yes</small></div></div>
+    <div class="lg b4 rv"><h3>Speaks your language</h3><p>Ask in English or Telugu. Parents read messages in the language they prefer.</p>
+      <div class="art lang"><div>ఈ నెల ఫీజు ఎంత బాకీ ఉంది?</div><div>₹ dues for this term, by child</div><small>Sample messages</small></div></div>
+    <div class="lg b5 rv"><h3>Built for the school office</h3><p>Drafts reminders, notices and summaries for the principal, accountant and class teachers to check and send.</p>
+      <div class="art src"><div>Fee reminder draft<b>ready</b></div><div>PTM notice draft<b>ready</b></div></div></div>
+  </div>
+</div></div>
+
+<div class="band" id="fees"><div class="wrap">
+  <div class="center"><h2 class="rv">Fees that go straight to the right account</h2>
+  <p class="lead rv">Tuition through the society, hostel through a company, food or uniforms through another firm. Each fee settles into its own organisation's bank account. Skoolaa never holds the money.</p></div>
+  <div class="lg flowwrap rv flow">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="A parent pays; the gateway sends each fee to the bank account of the organisation that charges it; Skoolaa sits outside the money flow">
+      <defs>
+        <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient>
+        <radialGradient id="cn" cx=".35" cy=".35"><stop offset="0" stop-color="#fff6d0"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#e59a2b"/></radialGradient>
+      </defs>
+      <path id="p1" class="path" d="M190 190 C 300 190, 330 190, 440 190"/>
+      <path id="p2" class="path" d="M560 190 C 660 190, 680 70, 790 70"/>
+      <path id="p3" class="path" d="M560 190 C 660 190, 680 190, 790 190"/>
+      <path id="p4" class="path" d="M560 190 C 660 190, 680 310, 790 310"/>
+      <!-- parent phone -->
+      <rect x="70" y="110" width="120" height="160" rx="22" fill="#fff" stroke="rgba(17,20,46,.15)"/>
+      <rect x="84" y="134" width="92" height="40" rx="10" fill="rgba(47,91,255,.2)"/>
+      <rect x="84" y="184" width="92" height="12" rx="6" fill="rgba(17,20,46,.1)"/>
+      <rect x="84" y="204" width="64" height="12" rx="6" fill="rgba(17,20,46,.07)"/>
+      <rect x="84" y="230" width="92" height="26" rx="13" fill="#ff6a4d"/>
+      <text x="130" y="248" text-anchor="middle" style="font-size:12px;fill:#fff">Pay</text>
+      <text x="130" y="300" text-anchor="middle">Parent</text><text class="s" x="130" y="320" text-anchor="middle">UPI, card, net banking</text>
+      <!-- gateway -->
+      <rect x="440" y="140" width="120" height="100" rx="24" fill="url(#gA)" opacity=".9"/>
+      <rect x="440" y="140" width="120" height="100" rx="24" fill="none" stroke="rgba(255,255,255,.5)"/>
+      <text x="500" y="186" text-anchor="middle" style="fill:#fff">Payment</text><text x="500" y="206" text-anchor="middle" style="fill:#fff">gateway</text>
+      <text class="s" x="500" y="266" text-anchor="middle">merchant ID per fee</text>
+      <!-- banks -->
+      <g id="banks"></g>
+      <!-- skoolaa outside -->
+      <rect x="400" y="20" width="200" height="54" rx="27" fill="rgba(255,255,255,.8)" stroke="rgba(17,20,46,.3)" stroke-dasharray="5 6"/>
+      <text x="500" y="44" text-anchor="middle">Skoolaa</text><text class="s" x="500" y="62" text-anchor="middle">records only, never holds money</text>
+      <g id="coins"></g>
+    </svg>
+  </div>
+  <div class="feelist">
+    <div class="rv"><h3>Fee demands by your rules</h3><p>Term fees, hostel, transport and food, per class and per student, with concessions applied and logged with who approved them.</p></div>
+    <div class="rv"><h3>Parents see live dues</h3><p>Dues on the parent's phone, paid online, receipt issued at once and the status updated.</p></div>
+    <div class="rv"><h3>Ready for your accountant</h3><p>Collection records by fee head and by organisation, matching what reaches each bank account.</p></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="center"><h2 class="rv">One school day, one record</h2>
+  <p class="lead rv">From the gate in the morning to the parent's phone at night, everyone works from the same record.</p></div>
+  <div class="day">
+    <div class="rail"></div><div class="sun" aria-hidden="true"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="center"><h2 class="rv">Built for how Indian schools work</h2>
+  <p class="lead rv">The things most school software leaves to a register, a WhatsApp group or a phone call.</p></div>
+  <div class="grid3" id="india"></div>
+</div></div>
+
+<div class="band" id="modules"><div class="wrap">
+  <div class="center"><h2 class="rv">Start with the modules you need</h2>
+  <p class="lead rv">Begin with fees and student records. Add the rest when your team is ready.</p></div>
+  <div class="mods" id="mods"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="center"><h2 class="rv">Moving from your current system</h2>
+  <p class="lead rv">Bring the records you already keep, in Excel or exported from your old software.</p></div>
+  <div class="move">
+    <div class="lg rv"><em>1</em><h3>Send your data</h3><p>Students, parents, staff and fees, as the sheets you already have.</p></div>
+    <div class="lg rv"><em>2</em><h3>We check and load it</h3><p>Admission numbers, phone numbers, IDs and dates are checked before anything is loaded.</p></div>
+    <div class="lg rv"><em>3</em><h3>Set up roles</h3><p>Principal, accountant, class teachers and office staff, each with the right access.</p></div>
+    <div class="lg rv"><em>4</em><h3>Go live</h3><p>Invite parents when you are ready, one module at a time.</p></div>
+  </div>
+</div></div>
+
+<div class="band" id="faq"><div class="wrap split">
+  <div><h2 class="rv">Asked by school owners</h2><p class="lead rv">Plain answers to what principals and trustees ask first.</p></div>
+  <div class="faqs lg" id="faqs"></div>
+</div></div>
+
+<div class="band demo" id="demo"><div class="wrap lg split">
+  <div>
+    <h2>See Skoolaa with your school in mind</h2>
+    <p class="lead">Tell us about your school. We will call you to fix a time and walk you through the modules that matter to you.</p>
+  </div>
+  <form id="f">
+    <label>Your name<input id="d-name" required autocomplete="name"></label>
+    <label>Mobile number<input id="d-phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile" autocomplete="tel"></label>
+    <label class="full">School name<input id="d-school" required></label>
+    <label>City<input id="d-city" required></label>
+    <label>Your role<select id="d-role" required><option value="">Choose</option><option>Owner or trustee</option><option>Principal</option><option>Administrator</option><option>Accountant</option><option>Other</option></select></label>
+    <label class="full">Number of students<select id="d-size" required><option value="">Choose</option><option>Under 300</option><option>300 to 1,000</option><option>1,000 to 3,000</option><option>Over 3,000</option></select></label>
+    <button class="btn pri full" type="submit" style="justify-content:center">Book a demo <span>→</span></button>
+    <div id="ok">Your email app should now be open with the details filled in. Please press Send. If it did not open, call <a href="tel:+919010571748">+91 90105 71748</a> or write to <a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a>.</div>
+  </form>
+</div></div>
+</section>
+
+<!-- POLICY PAGES -->
+<section class="view band" id="v-terms"><div class="doc lg">
+  <a class="back" href="#top">← Back to home</a>
+  <h1>Terms of use</h1>
+  <p class="meta">Last updated 17 December 2026</p>
+  <h2>Who we are</h2>
+  <p>This website and the Skoolaa platform at app.skoolaa.com are run by the Skoolaa team ("Skoolaa", "we").</p>
+  <h2>What Skoolaa is</h2>
+  <p>Skoolaa is school management software. It keeps student records, fee records, staff, timetable and exam records for the schools that use it, and connects schools to a payment gateway so parents can pay fees online.</p>
+  <h2>Payments</h2>
+  <p>Skoolaa is a technology platform only. It does not receive, hold, pool or settle any fee payment. Each payment is processed by the payment gateway and settled by the acquiring bank directly into the bank account of the school or organisation that charges the fee. The fee amount, its terms and any refund are decided by that school or organisation. See <a href="#fee-collection">Fee collection</a>.</p>
+  <h2>Accounts</h2>
+  <p>Schools create logins for their staff and parents. Each user keeps their login private and is responsible for activity under it. Schools are responsible for the accuracy of the records they enter.</p>
+  <h2>Acceptable use</h2>
+  <p>Do not misuse the platform, attempt to access records you are not allowed to see, or interfere with its working.</p>
+  <h2>Liability</h2>
+  <p>Skoolaa is provided as described in each school's agreement with us.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of India.</p>
+  <h2>Contact</h2>
+  <p>Singotam Naresh Kumar<br><a href="tel:+919010571748">+91 90105 71748</a><br><a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a></p>
+</div></section>
+
+<section class="view band" id="v-privacy"><div class="doc lg">
+  <a class="back" href="#top">← Back to home</a>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated 17 December 2026</p>
+  <h2>What we collect</h2>
+  <p>On this website: the details you type into the demo form (name, mobile, school, city, role, student count). In the platform: the student, parent, staff and fee records that each school enters, and the payment status returned by the payment gateway.</p>
+  <h2>What we do not collect</h2>
+  <p>We do not see or store card numbers, UPI PINs or bank passwords. These are handled only by the payment gateway.</p>
+  <h2>How we use it</h2>
+  <p>Demo form details are used only to contact you about Skoolaa. School records are used only to run the platform for that school. We do not sell personal data or use it for advertising.</p>
+  <h2>Who can see it</h2>
+  <p>Access is set by role. A teacher sees their class, a parent sees their own child, and staff see only what their role needs. Our support team accesses a school's records only to help that school.</p>
+  <h2>Where it is kept</h2>
+  <p>On cloud servers managed by our team.</p>
+  <h2>Your rights</h2>
+  <p>You may ask for a copy of your data, a correction, or its deletion, subject to records the school must keep by law. See <a href="#data-protection">Data protection</a>.</p>
+  <h2>Contact</h2>
+  <p>Grievance officer: Singotam Naresh Kumar<br><a href="tel:+919010571748">+91 90105 71748</a><br><a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a></p>
+</div></section>
+
+<section class="view band" id="v-refund"><div class="doc lg">
+  <a class="back" href="#top">← Back to home</a>
+  <h1>Refund and cancellation policy</h1>
+  <p class="meta">Last updated 17 December 2026</p>
+  <h2>School fees paid through Skoolaa</h2>
+  <p>Fees are charged by the school or organisation named on the receipt, not by Skoolaa. Refunds and cancellations of school fees follow that school's own fee policy. To ask for a refund, contact the school's office; the name is on the fee receipt.</p>
+  <h2>Failed or duplicate payments</h2>
+  <p>If money left your account but the payment shows as failed, or you paid twice by mistake, the amount is reversed to the original payment method. The time taken depends on the payment gateway and your bank.</p>
+  <h2>Skoolaa subscriptions</h2>
+  <p>These are set out in each school’s written agreement with us.</p>
+  <h2>Contact</h2>
+  <p>Singotam Naresh Kumar<br><a href="tel:+919010571748">+91 90105 71748</a><br><a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a></p>
+</div></section>
+
+<section class="view band" id="v-data-protection"><div class="doc lg">
+  <a class="back" href="#top">← Back to home</a>
+  <h1>Data protection and children's data</h1>
+  <p class="meta">Under the Digital Personal Data Protection Act, 2023. Last updated 17 December 2026</p>
+  <h2>Roles</h2>
+  <p>Each school decides what student and parent data it keeps and why. Skoolaa processes that data on the school's behalf, only to run the platform.</p>
+  <h2>Children's data</h2>
+  <p>Student records are entered by the school with the parent's knowledge. We do not use children's data for tracking, profiling or advertising.</p>
+  <h2>Security</h2>
+  <p>Role-based access, logins for every user, and a log of who changed what.</p>
+  <h2>Requests</h2>
+  <p>Parents and staff may ask their school, or us, for access, correction or erasure.</p>
+  <h2>Grievance officer</h2>
+  <p>Singotam Naresh Kumar<br><a href="tel:+919010571748">+91 90105 71748</a><br><a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a></p>
+</div></section>
+
+<section class="view band" id="v-fee-collection"><div class="doc lg" style="max-width:1120px">
+  <a class="back" href="#top">← Back to home</a>
+  <h1>Fee collection</h1>
+  <p>Skoolaa is a technology platform and fee management solution. At no stage are collections routed through, pooled in, held by, or settled into any bank account belonging to Skoolaa. The payment gateway is set up so that each collection is settled directly by the acquiring bank into the bank account of the organisation that charges that fee, based on the merchant ID mapped to the fee category.</p>
+  <p>The parent sees the name of the school or organisation before paying, and the same name is on the receipt. Questions and refunds for a fee go to that school or organisation.</p>
+  <h2>Contact</h2>
+  <p>Singotam Naresh Kumar<br><a href="tel:+919010571748">+91 90105 71748</a><br><a href="mailto:singotamnaresh@gmail.com">singotamnaresh@gmail.com</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="#top"><span class="mark"></span>Skoolaa</a><p style="font-size:15px;margin-top:12px;color:var(--mute)">School management software for Indian schools.</p></div>
+    <div><h4>Product</h4><a href="#ai">AI</a><a href="#fees">Fees</a><a href="#modules">Modules</a><a href="https://app.skoolaa.com">Log in</a></div>
+    <div><h4>Company</h4><a href="#demo">Book a demo</a><a href="#faq">FAQ</a><a href="#fee-collection">Fee collection</a></div>
+    <div><h4>Legal</h4><a href="#terms">Terms of use</a><a href="#privacy">Privacy policy</a><a href="#refund">Refund and cancellation</a><a href="#data-protection">Data protection</a></div>
+  </div>
+  <div class="big" aria-hidden="true">skoolaa</div>
+  <div class="legal-line">© <span id="yr"></span> Skoolaa. Skoolaa does not hold or settle fee payments; see Fee collection.</div>
+</footer>
+
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ask demo */
+const R={
+ Principal:[["How many students are absent today?","42 absent across both campuses, most in Class 9. 6 have been absent three days running.","Attendance register","Message their parents"],
+            ["Which classes are behind on the syllabus?","Class 8 Science and Class 10 Social are two chapters behind the term plan.","Lesson plans, timetable","Tell the class teachers"]],
+ Accountant:[["How much tuition is still due this term?","Dues are highest in Class 10 and in hostel fees. 38 families have not paid any instalment.","Fee ledger, receipts","Send reminders"],
+             ["Which payments came in today, by organisation?","Payments split across four merchant accounts; each settles to its own bank account.","Gateway transactions","Download the day's report"]],
+ "Class teacher":[["Who in 9-A missed homework twice this week?","3 students. Two of them were also absent on Monday.","Class register","Add to PTM notes"]],
+ Parent:[["What do I owe for my child this term?","The second tuition instalment and the hostel fee are due.","Your child's fee record","Pay now"]]
+};
+const roles=document.getElementById('roles'),chips=document.getElementById('chips'),ans=document.getElementById('ans'),q=document.getElementById('q');
+let role='Principal',tmr=0,auto=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const answer=([qq,a,src,act])=>{ans.innerHTML=`<div class="ans"><div class="t">${esc(a)}</div><small>✦ Answered from ${esc(src)}</small><div class="act"><span>${esc(act)}</span><span>Not now</span></div></div>`};
+const type=(i)=>{clearTimeout(tmr);const item=R[role][i];ans.innerHTML='';if(calm){q.textContent=item[0];answer(item);return}
+  let k=0;const step=()=>{q.textContent=item[0].slice(0,++k);if(k<item[0].length)tmr=setTimeout(step,28);else tmr=setTimeout(()=>answer(item),350)};step()};
+const draw=()=>{roles.innerHTML=Object.keys(R).map(r=>`<button role="tab" aria-selected="${r===role}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  chips.innerHTML=R[role].map((x,i)=>`<button data-i="${i}">${esc(x[0])}</button>`).join('');type(0)};
+roles.addEventListener('click',e=>{const b=e.target.closest('button');if(b){role=b.dataset.r;stop();draw()}});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();type(+b.dataset.i)}});
+const order=Object.keys(R);let ri=0;
+const stop=()=>clearInterval(auto);
+draw();
+if(!calm)auto=setInterval(()=>{ri=(ri+1)%order.length;role=order[ri];draw()},7000);
+
+/* glass highlight follows pointer */
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.lg');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* marquee */
+const T=["Fee collection","Online payments","Digital receipts","Student records","Parent access","Attendance","Timetable","Substitutions","Exams and marks","Report cards","Staff records","Leave","Payroll","Parent–teacher meetings","Concessions","Hostel and food","Data import","Roles and access"];
+const tr=T.map(t=>`<span>${t}</span>`).join('');document.getElementById('track').innerHTML=tr+tr;
+
+/* fee diagram: banks and coins */
+const B=[["Society account","Tuition fee",70,"#2f5bff"],["Company account","Hostel and IIT fee",190,"#0fb3a6"],["Firm account","Food, uniforms",310,"#ff5a3c"]];
+document.getElementById('banks').innerHTML=B.map(([n,s,y,c])=>`<g><rect x="790" y="${y-34}" width="190" height="68" rx="20" fill="rgba(255,255,255,.9)" stroke="rgba(17,20,46,.12)"/><circle cx="822" cy="${y}" r="14" fill="${c}"/><path d="M815 ${y+4}h14M816 ${y-1}h12M822 ${y-8}l-8 5h16z" stroke="#fff" stroke-width="1.6" fill="none"/><text x="846" y="${y-3}">${n}</text><text class="s" x="846" y="${y+16}">${s}</text></g>`).join('');
+if(!calm){const ns='http://www.w3.org/2000/svg',cg=document.getElementById('coins');
+  const coin=(paths,dur,delay)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('r','9');c.setAttribute('fill','url(#cn)');c.setAttribute('opacity','0');cg.appendChild(c);
+    c.innerHTML=`<animateMotion dur="${dur}s" begin="${delay}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#${paths}"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="${dur}s" begin="${delay}s" repeatCount="indefinite"/>`};
+  [0,.8,1.6].forEach(d=>coin('p1',2.4,d));
+  ['p2','p3','p4'].forEach((p,i)=>[0,1.2].forEach(d=>coin(p,2.4,1.2+i*.4+d)))}
+
+/* day */
+const S=[["7:45 am","Gate","Attendance marked by class; parents of absent children are told."],["9:00 am","Classes","Timetable, substitutions and the teaching map for every section."],["11:00 am","Office","Fees, receipts, concessions and dues followed up."],["1:30 pm","Staff","Leave, reporting lines, salary structures and advances."],["3:00 pm","Exams","Grading, papers and marks entry, ready for report cards."],["7:00 pm","Home","Parents see the day's updates, notices and dues."]];
+document.getElementById('steps').innerHTML=S.map(([t,h,p])=>`<div class="lg rv"><b>${t}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+document.querySelector('#steps').insertAdjacentHTML('afterend','<p class="note">Times are illustrative.</p>');
+
+/* india */
+const ic={org:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',lang:'<path d="M4 5h10M9 3v2M6 5c1 4 4 7 8 8M12 5c-1 4-4 7-8 8M13 21l4-9 4 9M14.5 18h5"/>'};
+const I=[["org","#4b74ff","Several organisations, one school","Society, company and firm fee heads kept apart, each with its own account and records."],["bed","#2fd5c8","Residential and day scholars","Hostel, food and transport alongside tuition, for boarders and day students."],["tag","#ff6a4d","Concessions with a trail","Sibling, staff and merit concessions applied by your rules, with who approved each."],["chat","#ff4f8b","Parent–teacher meetings","Schedules, who attended and what was discussed, in one place."],["book","#ffb547","Board-ready structure","Academic years, holidays, classes, sections and subjects set up the way your board expects."],["lang","#8a5cff","Telugu and English","Parents read notices and dues in the language they are comfortable with."]];
+document.getElementById('india').innerHTML=I.map(([k,c,h,p])=>`<div class="lg rv"><div class="ico" style="background:${c}"><svg viewBox="0 0 24 24">${ic[k]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* modules */
+const M=[["Fees and payments","Fee heads, concessions, online payment, receipts and collection records.",1],["Ask Skoolaa","Plain-language questions across every module.",1],["Students and parents","Admission numbers, parent logins, one record per child.",0],["Academic structure","Years, holidays, classes, sections, class groups and subjects.",0],["Staff","Staff records, departments, roles and reporting lines.",0],["Leave","Leave types, applications and balances for staff.",0],["Timetable","Teaching map, period timetable and substitutions.",0],["Payroll","Salary structures and staff advances.",0],["Exams and marks","Grading, papers, marks entry and results.",0],["Parent–teacher meetings","Schedules, attendance and notes.",0],["Data import","Bring records in from Excel or your old system.",0],["Roles and access","Who sees what, for every person in the school.",0]];
+document.getElementById('mods').innerHTML=M.map(([t,d,c])=>`<div class="rv ${c?'core':''}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* faq */
+const F=[["Can we start with only fees?","Yes. Most schools start with student records and fees, then add staff, timetable and exams."],["Does Skoolaa hold our fee money?","No. Each payment settles from the gateway straight into your organisation's own bank account. Skoolaa never touches the money."],["Can different fees go to different accounts?","Yes. Each fee category can have its own merchant ID and settle to a different organisation's account."],["Will the AI change anything on its own?","No. It suggests and drafts. Nothing is saved or sent until a person with the right role says yes."],["Can we bring our data from our old software?","Yes. Send your existing sheets or exports and we check and load them before you go live."],["What does it cost?","Pricing depends on your school's size and the modules you choose. Book a demo and we will share a quote."]];
+document.getElementById('faqs').innerHTML=F.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
+
+/* merchants */
+ 
+
+
+/* routing */
+const pages=['terms','privacy','refund','data-protection','fee-collection'];
+const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+p));if(p!=='home')scrollTo(0,0);else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}};
+addEventListener('hashchange',route);route();
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById('d-'+i).value;location.href='mailto:singotamnaresh@gmail.com?subject='+encodeURIComponent('Skoolaa demo: '+g('school'))+'&body='+encodeURIComponent(['Name: '+g('name'),'Mobile: '+g('phone'),'School: '+g('school'),'City: '+g('city'),'Role: '+g('role'),'Students: '+g('size')].join('\n'));document.getElementById('ok').style.display='block'});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
